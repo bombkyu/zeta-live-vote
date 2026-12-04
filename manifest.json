@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "제타 라이브 투표 (Zeta Live Vote)",
+  "version": "0.1.0",
+  "description": "제타를 방송할 때 시청자가 채팅으로 다음 선택지를 투표하는 익스텐션",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://zeta-ai.io/*"],
+      "js": ["src/content/zeta-overlay.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://frame.pingpong.ai/*",
+        "https://labs.zeta-ai.io/*"
+      ],
+      "js": ["src/content/zeta-frame.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chzzk.naver.com/*"],
+      "js": ["src/shared/chat-parse.js", "src/content/chzzk-chat.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/overlay.css"],
+      "matches": ["https://zeta-ai.io/*"]
+    }
+  ]
+}
